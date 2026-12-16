@@ -2,24 +2,93 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="Martin Winther Clausen / Gruppe ">
+    <meta name="description" content="Lav et simpelt budget, til alle de unge som skal flytte hjemmefra og skal have deres penge organiseret">
+    <meta name="keywords" content="Budget, visualization">
+    <meta name="author" content="Martin Winther Clausen / Gruppe 11">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <link rel="icon" type="image/x-icon" href="./assets/img/favicon/">
+    <title>Your first budget</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/favicon/WintherFavicon.png">
     <link rel="stylesheet" href="./assets/css/style.css">
     <script src="./assets/js/script.js" defer></script>
 </head>
 <body>
-    <header>
-
-    </header>
-    <main>
-
-    </main>
-    <footer>
-
-    </footer>
+<main class="budgetContainer">
+    <h1>My first budget</h1>
+    <div class="incomeExpensesContainer">
+        <section class="budgetSection" id="income-section">
+            <h2>Income</h2>
+            <div class="defaultCategories" id="income-categories">
+                <div class="category defaultCategory" data-id="salary">
+                    <input type="text" id="salary-name" class="categoryName" value="Salary">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="Salary amount">
+                </div>
+                <div class="category defaultCategory" data-id="su">
+                    <input type="text" id="su-name" class="categoryName" value="SU">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="SU amount">
+                </div>
+            </div>
+            <div class="customCategories" id="income-custom-categories"></div>
+            <form id="add-income-form" class="addCategoryForm">
+                <input type="text" id="new-income-name" placeholder="New income category" maxlength="40" required>
+                <button type="submit">+ Add income category</button>
+            </form>
+        </section>
+        <section class="budgetSection" id="expenses-section">
+            <h2>Expenses</h2>
+            <div class="defaultCategories" id="expenses-categories">
+                <div class="category defaultCategory" data-id="rent">
+                    <input type="text" id="rent-name" class="categoryName" value="Rent">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="Rent amount">
+                </div>
+                <div class="category defaultCategory" data-id="food">
+                    <input type="text" id="food-name" class="categoryName" value="Food">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="Food amount">
+                </div>
+                <div class="category defaultCategory" data-id="transport">
+                    <label for="transport-name"></label>
+                    <input type="text" id="transport-name" class="categoryName" value="Transport">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="Transport amount">
+                </div>
+                <div class="category defaultCategory" data-id="insurance">
+                    <label for="insurance-name"></label>
+                    <input type="text" id="insurance-name" class="categoryName" value="Insurance">
+                    <input type="number" class="categoryAmount" placeholder="Monthly amount" min="0" aria-label="Insurance amount">
+                </div>
+            </div>
+            <div class="customCategories" id="expenses-custom-categories"></div>
+            <form id="add-expenses-form" class="addCategoryForm">
+                <input type="text" id="new-expenses-name" placeholder="New expense category" maxlength="40" required>
+                <button type="submit">+ Add expense category</button>
+            </form>
+        </section>
+    </div>
+    <section class="visualizationSection">
+        <h2>Monthly overview</h2>
+        <div class="visualizationGroup">
+            <div class="visualizationHeader">
+                <h3>Income</h3>
+                <span id="total-income">0 kr.</span>
+            </div>
+            <div class="budgetBar" id="income-bar"></div>
+        </div>
+        <div class="visualizationGroup">
+            <div class="visualizationHeader">
+                <h3>Expenses</h3>
+                <span id="total-expenses">0 kr.</span>
+            </div>
+            <div class="budgetBar" id="expenses-bar"></div>
+        </div>
+        <div class="budgetSummary">
+            <div class="summaryItem">
+                <span>Remaining money</span>
+                <strong id="remaining-amount">0 kr.</strong>
+            </div>
+            <div class="summaryItem">
+                <span>Remaining percentage</span>
+                <strong id="remaining-percent">—</strong>
+            </div>
+        </div>
+    </section>
+</main>
 </body>
 </html>
