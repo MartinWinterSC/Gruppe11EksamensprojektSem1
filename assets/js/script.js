@@ -202,7 +202,7 @@ function formatCurrency(amount) {
     return new Intl.NumberFormat("da-DK", {
         style: "currency",
         currency: "DKK",
-        maximumFractionDigits: 2
+        maximumFractionDigits: 0
     }).format(amount);
 }
 
